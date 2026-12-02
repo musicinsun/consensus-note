@@ -1,0 +1,54 @@
+.paradise { --drop: var(--s-price); --hold-rate: var(--s-spread2); --inbound: var(--s-spread); }
+.paradise h1, .paradise h2, .paradise p { margin: 0; }
+.paradise h1 { font-size: clamp(1.6rem, 4vw, 2.25rem); letter-spacing: -.035em; }
+.paradise h2 { font-size: 1.0625rem; letter-spacing: -.015em; }
+.paradise-header { display:flex; align-items:end; justify-content:space-between; gap:16px; flex-wrap:wrap; margin-bottom:20px; }
+.paradise-header p { margin-top:6px; color:var(--muted); }
+.paradise button { font:inherit; font-size:.875rem; color:var(--text); cursor:pointer; }
+.paradise-ranges { display:flex; gap:2px; background:var(--surface); border:1px solid var(--line); padding:3px; border-radius:10px; }
+.paradise-ranges button { border:0; background:none; border-radius:7px; padding:7px 12px; }
+.paradise-ranges button[aria-pressed="true"] { background:var(--accent-soft); color:var(--accent); font-weight:650; }
+.paradise-kpis, .paradise-pair { display:grid; gap:12px; min-width:0; }
+.paradise-kpis { grid-template-columns:repeat(3,minmax(0,1fr)); margin-bottom:12px; }
+.paradise-pair { grid-template-columns:repeat(2,minmax(0,1fr)); }
+.paradise-card, .paradise-kpi { background:var(--surface); border:1px solid var(--line); border-radius:14px; box-shadow:var(--shadow); min-width:0; }
+.paradise-kpi { border-top:3px solid var(--series-color); padding:14px 16px; }
+.paradise-kpi .metric-label { font-size:.875rem; font-weight:650; }
+.paradise-kpi .metric-value { display:block; margin:5px 0; font-size:clamp(1.3rem,3vw,1.85rem); font-weight:760; font-variant-numeric:tabular-nums; }
+.paradise-kpi .metric-detail, .paradise-note, .paradise-status, .paradise-card header p { font-size:.875rem; line-height:1.5; color:var(--muted); }
+.paradise-status { margin-bottom:12px !important; }
+.paradise-card { padding:17px 18px; margin-bottom:12px; }
+.paradise-card header p { margin-top:4px; }
+.paradise-card .paradise-note { margin-top:8px; }
+.paradise-chart { position:relative; min-width:0; margin-top:8px; }
+.paradise-chart .plot { display:block; width:100%; overflow:visible; touch-action:pan-y; }
+.paradise-chart .plot:focus-visible { outline:2px solid var(--accent); outline-offset:3px; border-radius:3px; }
+.paradise-chart svg text { fill:var(--muted); font-size:11px; font-variant-numeric:tabular-nums; }
+.paradise-chart svg line { stroke:var(--line); }
+.paradise-chart svg .crosshair { stroke:var(--muted); stroke-dasharray:3 3; }
+.paradise-chart svg path { fill:none; stroke-width:2.2; stroke-linejoin:round; stroke-linecap:round; }
+.paradise-chart svg circle { stroke:var(--surface); stroke-width:1.5; }
+.paradise-chart .legend { display:flex; gap:8px 16px; flex-wrap:wrap; margin:5px 0 2px; color:var(--muted); font-size:.875rem; }
+.paradise-chart .swatch { display:inline-block; width:10px; height:10px; border-radius:3px; margin-right:6px; }
+.paradise-readout { min-height:24px; margin-top:6px; font-size:.875rem; color:var(--muted); line-height:1.55; font-variant-numeric:tabular-nums; }
+.paradise-readout strong { color:var(--text); }
+.paradise-empty { display:grid; place-items:center; min-height:108px; border:1px dashed var(--line); border-radius:8px; color:var(--muted); font-size:.875rem; text-align:center; padding:14px; }
+.paradise-table-header { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; margin-bottom:12px; }
+#paradise-csv { border:1px solid var(--line); background:var(--surface); padding:7px 10px; border-radius:7px; }
+.paradise summary { width:fit-content; cursor:pointer; font-size:.875rem; }
+.paradise-table { max-width:100%; overflow-x:auto; }
+.paradise table { width:100%; margin-top:9px; border-collapse:collapse; white-space:nowrap; font-size:.875rem; font-variant-numeric:tabular-nums; }
+.paradise th, .paradise td { text-align:right; padding:8px 10px 8px 0; border-bottom:1px solid var(--line); }
+.paradise thead th { color:var(--muted); }
+.paradise th:first-child { text-align:left; }
+.paradise-sources { color:var(--muted); font-size:.875rem; line-height:1.55; margin-top:18px; }
+.paradise a { color:var(--accent); }
+.paradise-sources a { display:inline-block; margin:5px 12px 0 0; }
+@media (max-width:620px) {
+  .paradise-pair { grid-template-columns:minmax(0,1fr); gap:0; }
+  .paradise-kpis { gap:6px; }
+  .paradise-kpi { padding:9px 7px; }
+  .paradise-kpi .metric-label, .paradise-kpi .metric-detail { font-size:.8125rem; }
+  .paradise-kpi .metric-value { font-size:clamp(.98rem,4.2vw,1.35rem); }
+  .paradise-card { padding:13px 10px; }
+}
