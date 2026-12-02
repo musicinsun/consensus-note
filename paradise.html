@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="파라다이스 월별 카지노 드롭액·홀드율과 전국 및 카지노 소재 지역의 외국인 방문 추이">
+<title>파라다이스 팔로우 · 시장 리서치</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="paradise.css">
+<script src="paradise-data.js" defer></script>
+<script src="paradise-page.js" defer></script>
+</head>
+<body>
+<div class="app">
+  <nav class="side" aria-label="페이지">
+    <div class="brand">시장 리서치</div>
+    <a href="index.html">컨센서스 노트<small>증권사 리포트 기록</small></a>
+    <a href="aluminum.html">LME 알루미늄 팔로우<small>삼아알미늄 판가</small></a>
+    <a href="us-market.html">미국장 마감<small>히트맵 · 지수 · 등락 종목</small></a>
+    <a href="paradise.html" aria-current="page">파라다이스 팔로우<small>카지노 실적과 인바운드</small></a>
+  </nav>
+  <main class="wrap paradise">
+    <header class="paradise-header">
+      <div><h1>파라다이스 팔로우</h1><p>월별 카지노 실적과 방한 관광 흐름</p></div>
+      <div class="paradise-ranges" role="group" aria-label="차트 기간">
+        <button type="button" data-months="12" aria-pressed="false">1년</button>
+        <button type="button" data-months="36" aria-pressed="true">3년</button>
+        <button type="button" data-months="60" aria-pressed="false">5년</button>
+        <button type="button" data-months="0" aria-pressed="false">전체</button>
+      </div>
+    </header>
+    <p id="paradise-status" class="paradise-status" role="status">데이터를 불러오는 중입니다.</p>
+    <div id="paradise-kpis" class="paradise-kpis" aria-label="최신 공시와 통계"></div>
+
+    <div class="paradise-pair">
+      <section class="paradise-card" aria-labelledby="drop-title">
+        <header><h2 id="drop-title">테이블 드롭액</h2><p id="drop-date"></p></header>
+        <div class="paradise-chart" id="drop-chart"></div>
+      </section>
+      <section class="paradise-card" aria-labelledby="hold-title">
+        <header><h2 id="hold-title">테이블 홀드율</h2><p id="hold-date"></p></header>
+        <div class="paradise-chart" id="hold-chart"></div>
+      </section>
+    </div>
+    <section class="paradise-card" aria-labelledby="national-title">
+      <header><h2 id="national-title">전국 방한 외래관광객</h2><p id="national-date"></p></header>
+      <div class="paradise-chart" id="national-chart"></div>
+    </section>
+    <section class="paradise-card" aria-labelledby="region-title">
+      <header><h2 id="region-title">카지노 소재 지역 외국인 방문</h2><p id="region-date"></p></header>
+      <div class="paradise-chart" id="region-chart"></div>
+      <p class="paradise-note">서울 워커힐, 부산, 인천 파라다이스시티, 제주를 포함하는 광역시·도 기준입니다. 이동통신 기반 일별 방문 추정치를 월별로 합산합니다. 같은 사람이 여러 날 체류하거나 여러 지역을 방문하면 각각 집계될 수 있습니다.</p>
+    </section>
+    <section class="paradise-card" aria-labelledby="comparison-title">
+      <header><h2 id="comparison-title">전국 인바운드와 파라다이스 드롭액</h2><p id="comparison-date"></p></header>
+      <div class="paradise-chart" id="comparison-chart"></div>
+    </section>
+    <section class="paradise-card" aria-labelledby="monthly-title">
+      <header class="paradise-table-header"><h2 id="monthly-title">월별 데이터</h2><button id="paradise-csv" type="button" disabled>CSV 다운로드</button></header>
+      <details><summary>선택 기간 전체 보기</summary><div class="paradise-table" id="paradise-table" tabindex="0" aria-label="월별 데이터 표"></div></details>
+    </section>
+    <footer class="paradise-sources">
+      <p>홀드율은 테이블 매출을 드롭액으로 나눈 값입니다. 드롭액은 테이블에서 칩을 구입할 때 지불한 금액입니다. 카지노 수치는 다음 달 공시의 확정치와 해당 월 정정공시를 반영합니다.</p>
+      <a href="https://dart.fss.or.kr/">DART 파라다이스 공시</a>
+      <a href="https://www.tour.go.kr/">관광지식정보시스템</a>
+      <a href="https://data.go.kr/data/15101972/openapi.do">한국관광공사 지역별 방문자 수</a>
+    </footer>
+    <noscript><p>차트를 보려면 JavaScript를 켜 주세요.</p></noscript>
+  </main>
+</div>
+</body>
+</html>
