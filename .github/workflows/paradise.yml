@@ -1,6 +1,11 @@
 name: 파라다이스 월별 데이터 갱신
 
 on:
+  push:
+    branches: [main]
+    paths:
+      - .github/workflows/paradise.yml
+      - fetch_paradise.py
   schedule:
     - cron: "23 0 * * *"
   workflow_dispatch:
