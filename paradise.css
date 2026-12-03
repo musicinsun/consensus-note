@@ -41,6 +41,15 @@
 .paradise th, .paradise td { text-align:right; padding:8px 10px 8px 0; border-bottom:1px solid var(--line); }
 .paradise thead th { color:var(--muted); }
 .paradise th:first-child { text-align:left; }
+.paradise-correlation { word-break:keep-all; }
+.paradise .paradise-correlation table { table-layout:fixed; white-space:normal; }
+.paradise-correlation thead th:first-child { width:42%; }
+.paradise-correlation tbody th { font-weight:500; }
+.paradise-correlation tbody tr:first-child { background:var(--accent-soft); }
+.paradise-correlation tbody tr:first-child th { font-weight:650; }
+.paradise-correlation th:first-child { padding-left:8px; }
+.paradise-correlation .sample-size { display:block; margin-top:3px; color:var(--muted); font-size:.8125rem; }
+.paradise-correlation .unavailable { font-size:.8125rem; color:var(--muted); }
 .paradise-sources { color:var(--muted); font-size:.875rem; line-height:1.55; margin-top:18px; }
 .paradise a { color:var(--accent); }
 .paradise-sources a { display:inline-block; margin:5px 12px 0 0; }
