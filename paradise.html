@@ -7,9 +7,9 @@
 <title>파라다이스 팔로우 · 시장 리서치</title>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
 <link rel="stylesheet" href="style.css">
-<link rel="stylesheet" href="paradise.css">
+<link rel="stylesheet" href="paradise.css?v=2">
 <script src="paradise-data.js" defer></script>
-<script src="paradise-page.js" defer></script>
+<script src="paradise-page.js?v=2" defer></script>
 </head>
 <body>
 <div class="app">
@@ -59,6 +59,14 @@
     <section class="paradise-card" aria-labelledby="monthly-title">
       <header class="paradise-table-header"><h2 id="monthly-title">월별 데이터</h2><button id="paradise-csv" type="button" disabled>CSV 다운로드</button></header>
       <details><summary>선택 기간 전체 보기</summary><div class="paradise-table" id="paradise-table" tabindex="0" aria-label="월별 데이터 표"></div></details>
+    </section>
+    <section class="paradise-card paradise-correlation" aria-labelledby="correlation-title">
+      <header><h2 id="correlation-title">드롭액과 인바운드의 상관계수</h2><p id="correlation-period" aria-live="polite"></p></header>
+      <table aria-labelledby="correlation-title" aria-describedby="correlation-note">
+        <thead><tr><th scope="col">비교 지표</th><th scope="col">월별 원수치</th><th scope="col">전년 동월 대비 증감률</th></tr></thead>
+        <tbody id="correlation-results"><tr><td colspan="3">데이터를 불러오는 중입니다.</td></tr></tbody>
+      </table>
+      <p class="paradise-note" id="correlation-note">선택 기간에 파라다이스 전사 드롭액과 관광객·방문자 수가 모두 있는 달의 피어슨 상관계수(r)입니다. 전년 동월 대비 증감률은 각 지표를 12개월 전과 비교합니다.</p>
     </section>
     <footer class="paradise-sources">
       <p>홀드율은 테이블 매출을 드롭액으로 나눈 값입니다. 드롭액은 테이블에서 칩을 구입할 때 지불한 금액입니다. 카지노 수치는 다음 달 공시의 확정치와 해당 월 정정공시를 반영합니다.</p>

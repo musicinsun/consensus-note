@@ -7,8 +7,10 @@
   const latestDataUrl = 'https://raw.githubusercontent.com/musicinsun/consensus-note/main/paradise-data.js';
   const numbers = new Intl.NumberFormat('ko-KR', { maximumFractionDigits: 2 });
   const fixed = new Intl.NumberFormat('ko-KR', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  const signed = new Intl.NumberFormat('ko-KR', { minimumFractionDigits: 2, maximumFractionDigits: 2, signDisplay: 'exceptZero' });
   const isNumber = (value) => Number.isFinite(value);
   const monthLabel = (month) => `${month.slice(0, 4)}년 ${Number(month.slice(5))}월`;
+  const lastYear = (month) => `${Number(month.slice(0, 4)) - 1}${month.slice(4)}`;
   const color = (name) => `var(--${name})`;
   const regions = [
     { key: 'seoul', label: '서울', color: color('s-price') },
@@ -186,7 +188,7 @@
       if (!latest) continue;
       const card = node('div', undefined, 'paradise-kpi');
       card.style.setProperty('--series-color', series.color);
-      const yearAgo = all.find((row) => row.month === `${Number(latest.month.slice(0, 4)) - 1}${latest.month.slice(4)}`);
+      const yearAgo = all.find((row) => row.month === lastYear(latest.month));
       const value = series.value(latest);
       const prior = yearAgo && series.value(yearAgo);
       const change = isNumber(prior) && prior !== 0 ? (series === hold ? value - prior : 100 * (value / prior - 1)) : null;
@@ -228,6 +230,59 @@
     get('paradise-table').replaceChildren(table);
   }
 
+  function pearson(pairs) {
+    const n = pairs.length;
+    if (n < 2) return null;
+    const [sumX, sumY] = pairs.reduce(([sx, sy], [x, y]) => [sx + x, sy + y], [0, 0]);
+    let product = 0;
+    let squaresX = 0;
+    let squaresY = 0;
+    for (const [x, y] of pairs) {
+      const dx = x - sumX / n;
+      const dy = y - sumY / n;
+      product += dx * dy;
+      squaresX += dx ** 2;
+      squaresY += dy ** 2;
+    }
+    const denominator = Math.sqrt(squaresX * squaresY);
+    return denominator > 0 ? Math.max(-1, Math.min(1, product / denominator)) : null;
+  }
+
+  function correlations(rows, all) {
+    const body = get('correlation-results');
+    const byMonth = new Map(all.map((row) => [row.month, row]));
+    const comparisons = [
+      { key: national.key, label: '전국 방한 외래관광객' },
+      ...regions.map(({ key, label }) => ({ key, label: `${label} 외국인 방문` })),
+    ];
+    const period = get('correlation-period');
+    const label = `${monthLabel(rows[0].month)}~${monthLabel(rows.at(-1).month)} 선택`;
+    if (period.textContent !== label) period.textContent = label;
+    body.replaceChildren();
+    for (const comparison of comparisons) {
+      const levels = [];
+      const changes = [];
+      for (const row of rows) {
+        const visitors = row[comparison.key];
+        if (!isNumber(row.drop) || !isNumber(visitors)) continue;
+        levels.push([row.drop, visitors]);
+        const prior = byMonth.get(lastYear(row.month));
+        if (prior?.drop > 0 && prior[comparison.key] > 0) {
+          changes.push([row.drop / prior.drop - 1, visitors / prior[comparison.key] - 1]);
+        }
+      }
+      const tr = body.insertRow();
+      const heading = node('th', comparison.label);
+      heading.scope = 'row';
+      tr.append(heading);
+      for (const pairs of [levels, changes]) {
+        const coefficient = pearson(pairs);
+        const value = coefficient === null ? node('span', '계산 불가', 'unavailable') : node('strong', signed.format(coefficient));
+        tr.insertCell().append(value, node('span', `${numbers.format(pairs.length)}개월`, 'sample-size'));
+      }
+    }
+  }
+
   function csv() {
     const data = selectedRows.map((row) => columns.map(([, key]) => {
       if (key === 'receipt') return /^\d{14}$/.test(row[key]) ? reportUrl(row[key]) : '';
@@ -246,6 +301,7 @@
   function draw({ plotsOnly = false } = {}) {
     if (!payload || !payload.casino?.length || !payload.inbound?.length || !payload.regions) {
       get('paradise-status').textContent = '데이터를 불러오지 못했습니다. 잠시 후 새로고침해 주세요.';
+      get('correlation-results').rows[0].cells[0].textContent = '데이터를 불러오지 못했습니다.';
       return;
     }
     const all = timeSeries(payload);
@@ -270,6 +326,7 @@
     get('paradise-csv').disabled = false;
     kpis(all);
     table(rows);
+    correlations(rows, all);
   }
 
   document.querySelectorAll('.paradise-ranges button').forEach((button) => button.addEventListener('click', () => {
