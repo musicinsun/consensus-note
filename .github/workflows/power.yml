@@ -1,0 +1,37 @@
+name: 전력기기 월간 지표 갱신
+on:
+  push:
+    branches: [main]
+    paths:
+      - .github/workflows/power.yml
+      - fetch_power.py
+  schedule:
+    - cron: "0 0 * * *"  # 한국시간 매일 오전 9시
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: data-push
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m pip install openpyxl==3.1.5
+      - run: python fetch_power.py
+      - name: 바뀐 월별 통계만 저장
+        run: |
+          git config user.name "power-sync"
+          git config user.email "power-sync@users.noreply.github.com"
+          git add power-data.json
+          git diff --cached --quiet && exit 0
+          git commit -m "전력기기 월간 통계 갱신"
+          git pull --rebase
+          git push

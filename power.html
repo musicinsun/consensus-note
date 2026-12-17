@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>전력기기 팔로우 · 시장 리서치</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="power.css">
+<script defer src="power.js"></script>
+</head>
+<body>
+<div class="app">
+<nav class="side" aria-label="페이지">
+  <div class="brand">시장 리서치</div>
+  <a href="index.html">컨센서스 노트<small>증권사 리포트 기록</small></a>
+  <a href="aluminum.html">LME 알루미늄 팔로우<small>삼아알미늄 판가</small></a>
+  <a href="us-market.html">미국장 마감<small>히트맵 · 지수 · 등락 종목</small></a>
+  <a href="paradise.html">파라다이스 팔로우<small>카지노 실적과 인바운드</small></a>
+  <a href="power.html" aria-current="page">전력기기 팔로우<small>변압기 PPI · 구리 · 효성중공업</small></a>
+</nav>
+<main class="wrap">
+  <header>
+    <div>
+      <h1>전력기기 팔로우</h1>
+      <p id="status" role="status">월별 지표를 불러오고 있어요.</p>
+    </div>
+    <div class="ranges" role="group" aria-label="비교 기간">
+      <button data-years="1">1년</button><button data-years="3">3년</button>
+      <button data-years="5" aria-pressed="true">5년</button><button data-years="10">10년</button>
+      <button data-years="0">전체</button>
+    </div>
+  </header>
+  <div id="dashboard" hidden>
+    <div class="metrics" id="metrics"></div>
+    <div class="charts">
+      <section>
+        <h2>변압기 PPI와 구리 가격</h2>
+        <p>미국 변압기 제조업 생산자물가와 구리 월평균 가격</p>
+        <div class="plot" id="prices"></div>
+      </section>
+      <section>
+        <h2>변압기 PPI와 구리 가격 상승률</h2>
+        <p>전년 동월 대비 · 같은 눈금으로 비교</p>
+        <div class="plot" id="growth"></div>
+      </section>
+      <section>
+        <h2>변압기와 구리의 상승률 차이</h2>
+        <p>0보다 크면 변압기 PPI 상승률이 구리 상승률보다 높아요.</p>
+        <div class="plot" id="gap"></div>
+      </section>
+      <section>
+        <h2>변압기 PPI와 효성중공업 주가</h2>
+        <p>전년 동월 대비 · 효성중공업 상장 1년 후인 2019년 7월부터</p>
+        <div class="plot" id="stock"></div>
+      </section>
+    </div>
+    <details>
+      <summary>선택 기간의 월별 수치</summary>
+      <div class="scroll" tabindex="0"><table>
+        <thead><tr><th>기준월</th><th>변압기 PPI</th><th>구리 ($/톤)</th><th>PPI YoY</th>
+        <th>구리 YoY</th><th>차이 (%p)</th><th>효성중공업 YoY</th></tr></thead>
+        <tbody id="rows"></tbody>
+      </table></div>
+    </details>
+  </div>
+  <footer>
+    <h2>지표와 출처</h2>
+    <p><a href="https://fred.stlouisfed.org/series/PCU335311335311">미국 노동통계국 · FRED</a>
+      PCU335311335311은 미국 전력·특수 변압기 제조업 전체의 비계절조정 지수예요.
+      2000년 평균을 100으로 환산했어요. 효성중공업의 765kV 제품 가격과는 범위가 달라요.</p>
+    <p><a href="https://www.worldbank.org/en/research/commodity-markets">World Bank · Pink Sheet</a>
+      Copper 월평균 가격을 사용해 등락률과 차이를 계산했어요.
+      <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>
+      · 구리 이외의 비용과 계약 시차가 있어 상승률 차이를 영업이익률로 해석할 수 없어요.</p>
+    <p><a href="https://finance.naver.com/item/main.naver?code=298040">네이버페이 증권 · 효성중공업(298040)</a>
+      월말 종가로 전년 동월 대비 등락률을 계산했어요. 주가와 지표는 해당 월에 맞춰 표시하며, 통계 발표는 그보다 늦어요.</p>
+    <p>매일 오전 9시(한국시간) 새 발표와 수정치를 확인해요. 미발표·결측 월은 선으로 잇지 않아요.</p>
+  </footer>
+</main>
+</div>
+</body>
+</html>
