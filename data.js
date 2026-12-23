@@ -1,7 +1,7 @@
 // 노션 '컨센서스 프로젝트' 데이터 스냅샷. sync_notion.py가 자동 생성합니다.
 // 행: [ID, 날짜, 기업명, 증권사, 투자의견, UPSIDE, 추가공부, 선정(1=오늘의 2=금주의), 선정 이유]
 window.CONSENSUS = {
-updated: "2026-12-22",
+updated: "2026-12-23",
 rows: [
 ["43e4d3d8697c80d58f60d4e1090bdbec", "261222", "조선 위클리", "DS", null, null, null, null, null],
 ["43e4d3d8697c80fa8625c14eedba2cb1", "261222", "대한조선", "NH", "N", null, null, null, null],
